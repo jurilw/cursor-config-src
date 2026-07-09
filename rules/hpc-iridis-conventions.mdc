@@ -1,0 +1,14 @@
+---
+description: Universal Iridis X HPC conventions — module system, SLURM partitions, quota awareness. Kept minimal; project-specific rules belong in specs or dormant skills.
+alwaysApply: true
+---
+
+# Iridis X HPC conventions
+
+**Environment:** Load modules explicitly (`module load <name>`) — tools are not on the default PATH. Check available modules with `module avail` before assuming a binary exists.
+
+**SLURM:** Always include `#SBATCH --nodes=1` and `--ntasks-per-node=1` in sbatch scripts on Iridis X (missing `--nodes` fails submission). Check queue with `squeue -u $USER`; inspect completed jobs with `sacct`. Use lab-appropriate partitions and document time/memory in the spec — do not hardcode partition names here as they may change.
+
+**Storage:** Home (`~`, quota-constrained) is for config and small files. Active project data and checkpoints belong on group space (`/iridisfs/ddnb/...`) or scratch (`/iridisfs/scratch/$USER/`, auto-purged ~30 days). Run `myquota` before large copies. Never treat home as canonical for pipeline outputs.
+
+**Containers:** On Iridis use Apptainer with `--unsquash` before the SIF path and explicit `--bind` for paths outside cwd. On DGX use Docker or venv — Apptainer conventions do not transfer.
