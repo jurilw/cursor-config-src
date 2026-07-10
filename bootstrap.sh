@@ -31,6 +31,11 @@ link_dir_entries "$SRC/agents" "$CURSOR/agents" '*.md'
 # rules: *.mdc files
 link_dir_entries "$SRC/rules" "$CURSOR/rules" '*.mdc'
 
+# optional: BMAD dev skills (project _bmad/ must exist in workspace when used)
+if [[ -x "$SRC/bootstrap-bmad.sh" ]]; then
+  "$SRC/bootstrap-bmad.sh"
+fi
+
 echo "bootstrapped from $SRC"
 echo "  skills -> $CURSOR/skills"
 echo "  agents -> $CURSOR/agents"

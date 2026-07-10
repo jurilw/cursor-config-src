@@ -53,6 +53,20 @@ ls -la ~/.cursor/skills/ ~/.cursor/agents/ ~/.cursor/rules/
 ```
 
 Set `CURSOR_CONFIG_SRC` or `CURSOR_HOME` to override default paths.
+Set `BMAD_ROOT` to override BMAD skill source (default `/iridisfs/ddnb/jlw/_bmad`).
+
+`./bootstrap.sh` also runs `./bootstrap-bmad.sh` when present (symlinks 9 dev BMAD skills).
+BMAD is **not** a Cursor plugin — do not point Customize at `_bmad/`; it has no `marketplace.json`.
+
+## Skills: are they automatically callable?
+
+Skills under `~/.cursor/skills/` (after bootstrap) appear in the agent's **available skills** list.
+The agent loads a skill when your message matches its `description` frontmatter, or when you name it
+(e.g. "use ProjectPipelineSetup", "bmad dev this story").
+
+They are **not** slash commands. Mention the skill or its trigger words explicitly for reliable invocation.
+
+`~/.cursor/skills-cursor/` is Cursor-managed built-ins (separate from this repo).
 
 ## Layout
 
@@ -81,7 +95,10 @@ Set `CURSOR_CONFIG_SRC` or `CURSOR_HOME` to override default paths.
 │   ├── ExpertTranslation/SKILL.md
 │   ├── IridisApptainer/SKILL.md
 │   ├── NextflowWorkdirSafety/SKILL.md
-│   └── ProjectPipelineSetup/SKILL.md
+│   ├── ProjectPipelineSetup/SKILL.md
+│   └── BmadWorkflow/SKILL.md
+├── prompts/
+│   └── deltate-project-onboarding.md
 ├── agents/
 │   ├── expert-router.md
 │   ├── slurm-manager.md
