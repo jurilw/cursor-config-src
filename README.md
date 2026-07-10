@@ -2,6 +2,21 @@
 
 Portable source of truth for Cursor skills, agents, rules, and the spec-driven development pipeline. Symlink into `~/.cursor/` via `bootstrap.sh` — never edit `~/.cursor/` directly.
 
+## Two different "pipeline" locations
+
+| Location | What it is |
+|----------|------------|
+| `~/cursor-config-src/pipeline/` | **Framework meta-pipeline** — changes to this repo (bootstrap, skill migrations, rule updates). See `pipeline/README.md`. |
+| `<project>/pipeline/` | **Project pipeline** — specs, prompt-trails, ADRs for a scientific project. Scaffold with `skills/ProjectPipelineSetup/SKILL.md`. |
+| `~/.cursor/plans/*.plan.md` | **Not our pipeline** — Cursor Plan mode scratch files (ephemeral, hash-suffixed names). Do not use as spec source of truth. Archive or delete stale plans freely. |
+
+## Rules (always-on via bootstrap)
+
+`bootstrap.sh` symlinks `rules/*.mdc` into `~/.cursor/rules/`:
+
+- `prompting-rules.mdc` — the five PROMPTING_RULES (canonical text also at `PROMPTING_RULES.md`)
+- `hpc-iridis-conventions.mdc` — Iridis X HPC conventions
+
 ## Structure
 - `/pipeline/specs/`        — step-by-step specs; each references required agent.md
 - `/agents/`                — agent.md files; each references required skill.md files
@@ -65,14 +80,17 @@ Set `CURSOR_CONFIG_SRC` or `CURSOR_HOME` to override default paths.
 │   ├── ExpertStats/SKILL.md
 │   ├── ExpertTranslation/SKILL.md
 │   ├── IridisApptainer/SKILL.md
-│   └── NextflowWorkdirSafety/SKILL.md
+│   ├── NextflowWorkdirSafety/SKILL.md
+│   └── ProjectPipelineSetup/SKILL.md
 ├── agents/
 │   ├── expert-router.md
 │   ├── slurm-manager.md
 │   └── workspace-organisation.md
 ├── rules/
+│   ├── prompting-rules.mdc
 │   └── hpc-iridis-conventions.mdc
 └── pipeline/
+    ├── README.md
     ├── specs/
     ├── prompt-trail/
     └── adrs/

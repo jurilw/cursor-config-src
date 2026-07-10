@@ -1,0 +1,18 @@
+---
+description: Five prompting rules for spec-driven agentic development. Canonical source PROMPTING_RULES.md in cursor-config-src root.
+alwaysApply: true
+---
+
+# Prompting rules (spec-driven development)
+
+Follow these on every spec step. Full text: `~/cursor-config-src/PROMPTING_RULES.md`.
+
+1. **Act** once the spec, assigned `agents/*.md`, and referenced `skills/*/SKILL.md` give enough information. Deliver a working artifact, not a menu of options. Only pause if the spec is ambiguous on a decision that changes implementation — propose your default and flag for confirmation.
+
+2. **Reason** step by step and log that reasoning in the step's `pipeline/prompt-trail/` entry (not only in chat). Future agents and ADRs need the *why*, not just the *what*. Skip verbose reasoning only for trivial steps explicitly scoped as low-effort in the spec.
+
+3. **Stay in scope** per the current spec and agent role. Do not modify files, specs, or pipeline stages outside assigned scope. Log out-of-scope issues in the prompt trail or as a candidate ADR — do not fix them silently.
+
+4. **Calibrate effort** to the spec's complexity or explicit effort hint (`low | medium | high`). Boilerplate steps get concise output; architectural tradeoffs get full reasoning and edge-case checks.
+
+5. **Verify before done** — check acceptance criteria against real evidence (test output, build logs, artifacts). If verification is not yet possible, say so in the prompt trail; do not mark the step complete.
